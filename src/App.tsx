@@ -1,65 +1,162 @@
-import { useMemo, useState } from 'react'
 import './App.css'
 
 function App() {
-  const [clicks, setClicks] = useState(0)
-  const deployedAt = useMemo(() => new Date(), [])
+  const profile = {
+    name: 'Your Name',
+    role: 'Frontend Developer',
+    location: 'City, Country',
+    summary:
+      'I build clean, fast web experiences with React, TypeScript, and modern tooling.',
+    email: 'you@example.com',
+    links: {
+      github: 'https://github.com/your-username',
+      linkedin: 'https://www.linkedin.com/in/your-handle/',
+    },
+  }
 
-  const mode = import.meta.env.MODE
-  const baseUrl = import.meta.env.BASE_URL
-  const isProd = import.meta.env.PROD
+  const projects = [
+    {
+      title: 'Project One',
+      description: 'A short description of what this project does and why it matters.',
+      stack: ['React', 'TypeScript', 'Vite'],
+      href: 'https://example.com',
+    },
+    {
+      title: 'Project Two',
+      description: 'Another project highlight with a clear outcome or impact.',
+      stack: ['Node.js', 'API'],
+      href: 'https://example.com',
+    },
+  ]
 
   return (
-    <main className="page">
-      <h1>Deployment Test</h1>
-      <p className="subtitle">
-        If you can see this page, the app is deployed and rendering.
-      </p>
+    <div className="shell">
+      <header className="topbar">
+        <a className="brand" href="#home">
+          {profile.name}
+        </a>
+        <nav className="nav" aria-label="Primary">
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </header>
 
-      <section className="card" aria-label="Build information">
-        <h2>Info</h2>
-        <dl className="kv">
-          <div>
-            <dt>Mode</dt>
-            <dd>
-              <code>{mode}</code>
-            </dd>
-          </div>
-          <div>
-            <dt>Prod build</dt>
-            <dd>
-              <code>{String(isProd)}</code>
-            </dd>
-          </div>
-          <div>
-            <dt>Base URL</dt>
-            <dd>
-              <code>{baseUrl}</code>
-            </dd>
-          </div>
-          <div>
-            <dt>URL</dt>
-            <dd>
-              <code>{typeof window !== 'undefined' ? window.location.href : ''}</code>
-            </dd>
-          </div>
-          <div>
-            <dt>Rendered at</dt>
-            <dd>
-              <code>{deployedAt.toISOString()}</code>
-            </dd>
-          </div>
-        </dl>
-      </section>
+      <main className="content">
+        <section id="home" className="hero">
+          <p className="kicker">
+            <span className="pill">{profile.role}</span>
+            <span className="dot" aria-hidden="true">
+              •
+            </span>
+            <span>{profile.location}</span>
+          </p>
+          <h1>
+            Hi, I’m <span className="accent">{profile.name}</span>.
+          </h1>
+          <p className="subtitle">{profile.summary}</p>
 
-      <section className="card" aria-label="Interactivity check">
-        <h2>Interactivity</h2>
-        <p className="subtitle">Clicking should update immediately.</p>
-        <button className="counter" onClick={() => setClicks((c) => c + 1)}>
-          Clicks: {clicks}
-        </button>
-      </section>
-    </main>
+          <div className="actions">
+            <a className="primary" href={`mailto:${profile.email}`}>
+              Email me
+            </a>
+            <a className="secondary" href="#projects">
+              View projects
+            </a>
+          </div>
+        </section>
+
+        <section id="about" className="section">
+          <h2>About</h2>
+          <p className="subtitle">
+            I focus on responsive UI, accessible components, and maintainable code.
+            I enjoy shipping small, high-quality features end-to-end.
+          </p>
+
+          <div className="card">
+            <h3>Skills</h3>
+            <ul className="tags" aria-label="Skills list">
+              <li>
+                <code>React</code>
+              </li>
+              <li>
+                <code>TypeScript</code>
+              </li>
+              <li>
+                <code>CSS</code>
+              </li>
+              <li>
+                <code>Vite</code>
+              </li>
+              <li>
+                <code>Node.js</code>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="projects" className="section">
+          <h2>Projects</h2>
+          <div className="grid" role="list">
+            {projects.map((p) => (
+              <article className="card" role="listitem" key={p.title}>
+                <h3>{p.title}</h3>
+                <p className="subtitle">{p.description}</p>
+                <ul className="tags" aria-label={`${p.title} tech stack`}>
+                  {p.stack.map((s) => (
+                    <li key={s}>
+                      <code>{s}</code>
+                    </li>
+                  ))}
+                </ul>
+                <a className="link" href={p.href} target="_blank" rel="noreferrer">
+                  Live / Repo
+                </a>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="contact" className="section">
+          <h2>Contact</h2>
+          <div className="card">
+            <p className="subtitle">
+              Want to work together? The fastest way to reach me is email.
+            </p>
+            <dl className="kv">
+              <div>
+                <dt>Email</dt>
+                <dd>
+                  <a href={`mailto:${profile.email}`}>{profile.email}</a>
+                </dd>
+              </div>
+              <div>
+                <dt>GitHub</dt>
+                <dd>
+                  <a href={profile.links.github} target="_blank" rel="noreferrer">
+                    {profile.links.github}
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt>LinkedIn</dt>
+                <dd>
+                  <a href={profile.links.linkedin} target="_blank" rel="noreferrer">
+                    {profile.links.linkedin}
+                  </a>
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+      </main>
+
+      <footer className="footer">
+        <span>
+          © {new Date().getFullYear()} {profile.name}
+        </span>
+      </footer>
+    </div>
   )
 }
 
